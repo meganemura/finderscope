@@ -17,7 +17,7 @@ export default {
   //   Remove one of these entries if that directory holds module content.
   // A test file imports across modules as a fixture, and boundary rules
   // read production code. The nukadoko scenarios (features/,
-  // nukadoko.config.ts) test the built CLI the same way.
+  // nukadoko.config.ts, nukadoko.program.ts) test the built CLI the same way.
   exclude: [
     "archstrict.config.ts",
     "archstrict.types.ts",
@@ -27,6 +27,7 @@ export default {
     "fixtures/**",
     "features/**",
     "nukadoko.config.ts",
+    "nukadoko.program.ts",
   ],
   // src/bin.ts is the process entry. Library code does not import it.
   // Most specific glob wins, so bin.ts carries kind:bin and every other
