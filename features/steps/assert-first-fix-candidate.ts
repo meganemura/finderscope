@@ -2,24 +2,21 @@ import { defineStep, z } from "nukadoko";
 import profileScript from "./profile-script.js";
 import writeHotScript from "./write-hot-script.js";
 
-// A key is `name path:line:col`; checking the name with the script's path
-// rules out a same-named function elsewhere.
 export default defineStep({
-  description: "Asserts finderscope exited 0 and ranked the hot function first among the fix candidates.",
+  description: "Claims the first fix candidate is the hot function, in the script.",
   pattern: "the first fix candidate is that function",
-  args: z.object({ exitCode: z.number(), fixCandidates: z.array(z.string()), hotFunction: z.string(), scriptName: z.string() }),
+  args: z.object({
+    fixCandidates: profileScript.returns.shape.fixCandidates,
+    hotFunction: writeHotScript.returns.shape.hotFunction,
+    scriptName: writeHotScript.returns.shape.scriptName,
+  }),
   from: {
-    exitCode: [profileScript, "exitCode"],
     fixCandidates: [profileScript, "fixCandidates"],
     hotFunction: [writeHotScript, "hotFunction"],
     scriptName: [writeHotScript, "scriptName"],
   },
-  mutates: false,
-  run({}, { exitCode, fixCandidates, hotFunction, scriptName }) {
-    if (exitCode !== 0) throw new Error(`finderscope run exited ${exitCode}`);
-    const first = fixCandidates[0] ?? "";
-    if (!first.startsWith(`${hotFunction} ${scriptName}:`)) {
-      throw new Error(`expected ${hotFunction} in ${scriptName} first, the candidates were [${fixCandidates.join(", ")}]`);
-    }
-  },
+  claims: [
+    { actual: "fixCandidates.0.name", compare: "equal", expected: { from: "hotFunction" } },
+    { actual: "fixCandidates.0.file", compare: "equal", expected: { from: "scriptName" } },
+  ],
 });

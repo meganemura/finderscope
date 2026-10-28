@@ -1,16 +1,18 @@
 import { defineStep, z } from "nukadoko";
 import profileScript from "./profile-script.js";
 
-// Every argument in a do: line is single-quoted, so the candidate's key
-// appears quoted exactly as the report printed it.
+// The key must be one whole argument of the command, as the report quoted
+// it, not a substring of a longer one.
 export default defineStep({
-  description: "Asserts the report's do: command asks finderscope about the first fix candidate.",
-  pattern: "the report names a next command for that function",
-  args: z.object({ next: z.string(), fixCandidates: z.array(z.string()) }),
-  from: { next: [profileScript, "next"], fixCandidates: [profileScript, "fixCandidates"] },
-  mutates: false,
-  run({}, { next, fixCandidates }) {
-    if (!next.startsWith("finderscope ")) throw new Error(`expected a finderscope command, got: ${next}`);
-    if (!next.includes(`'${fixCandidates[0]}'`)) throw new Error(`expected the command to name '${fixCandidates[0]}', got: ${next}`);
-  },
+  description: "Claims the report's do: command runs finderscope and passes the first fix candidate's key as one argument.",
+  pattern: "the report names a next finderscope command for that function",
+  args: z.object({
+    nextWords: profileScript.returns.shape.nextWords,
+    fixCandidates: profileScript.returns.shape.fixCandidates,
+  }),
+  from: { nextWords: [profileScript, "nextWords"], fixCandidates: [profileScript, "fixCandidates"] },
+  claims: [
+    { actual: "nextWords.0", compare: "equal", expected: { literal: "finderscope" } },
+    { actual: "nextWords", compare: "has-item", expected: { from: "fixCandidates.0.key" } },
+  ],
 });

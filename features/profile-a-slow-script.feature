@@ -10,6 +10,6 @@ Feature: Profile a slow script and follow the command the report names
     Given a script whose own function spends most of the run on the CPU
     When the agent runs the script under finderscope
     Then the first fix candidate is that function
-    And the report names a next command for that function
+    And the report names a next finderscope command for that function
     When the agent runs the next command the report named
     Then it prints the source lines of that function, the hottest first
