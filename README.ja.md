@@ -4,10 +4,10 @@
 
 [![npm version](https://img.shields.io/npm/v/finderscope?logo=npm)](https://www.npmjs.com/package/finderscope)
 
-finderscope は、V8 profile（`.cpuprofile`、`.heapprofile`、`.heapsnapshot`）を、コーディングエージェントが
-一度で読める短い順位付き report に変換する。さらに、次に実行する command を示す。
+finderscope は、V8 のプロファイル（`.cpuprofile`、`.heapprofile`、`.heapsnapshot`）を、コーディングエージェントが一度に読める短いレポートにまとめる。
+結果には順位を付け、次に実行するコマンドも示す。
 詳しい設計は [docs/design.md](docs/design.md) にある。
-[エージェント向け skill](skills/finderscope/SKILL.md) は、短い profiling workflow を提供する。
+[エージェント向けスキル](skills/finderscope/SKILL.md) は、プロファイリングの手順を簡潔にまとめている。
 
 ## 導入
 
