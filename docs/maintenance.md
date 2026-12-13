@@ -33,7 +33,7 @@ Wait at least seven days after a version is released before you add it. Also che
 security release replaces it.
 
 The `engines` field in `package.json` defines the supported Node.js versions. It currently requires
-Node.js 22 or newer.
+Node.js 24 or newer.
 
 ## Add a command
 

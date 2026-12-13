@@ -3,6 +3,12 @@
 The format follows Keep a Changelog, and the versions follow SemVer. Before 1.0, a minor version
 may change commands, flags, or output shapes. The version entry will describe each change.
 
+## Unreleased
+
+### Changed
+
+- Node.js 24 or newer is required (`engines.node` is `>=24`). Node.js 22 is in maintenance.
+
 ## 0.4.0 (2026-10-16)
 
 ### Fixed
